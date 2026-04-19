@@ -8,6 +8,7 @@ using Compilador.UI.FORMS;
 public class AnalizadorSintactico
 {
     public List<string> Errores { get; private set; } = new List<string>();
+
     private List<Token> tokens;
     private int posicion;
     private Token actual;
@@ -18,42 +19,57 @@ public class AnalizadorSintactico
         posicion = 0;
         actual = tokens.Count > 0 ? tokens[0] : null;
 
-        try
-        {
-            Programa();
-        }
-        catch (Exception ex)
-        {
-            Errores.Add("Error crítico: " + ex.Message);
-        }
+        ParserPrograma();
     }
+
     private void Avanzar()
     {
         posicion++;
+
         if (posicion < tokens.Count)
             actual = tokens[posicion];
         else
             actual = null;
     }
 
-    private bool Coincidir(int tipoEsperado)
+    private void MatchTipo(int tipoEsperado)
     {
         if (actual != null && actual.Tipo == tipoEsperado)
         {
             Avanzar();
-            return true;
         }
         else
         {
-            Error($"Se esperaba token {tipoEsperado} y se encontró {actual?.Tipo}");
-            return false;
+            Error($"Se esperaba tipo {tipoEsperado} y se encontró {actual?.Tipo}");
         }
     }
+
+    private void MatchLexema(string lexemaEsperado)
+    {
+        if (actual != null && actual.Lexema == lexemaEsperado)
+        {
+            Avanzar();
+        }
+        else
+        {
+            Error($"Se esperaba '{lexemaEsperado}' y se encontró '{actual?.Lexema}'");
+        }
+    }
+
 
     private void Error(string mensaje)
     {
         Errores.Add($"Error sintáctico (línea {actual?.Linea}): {mensaje}");
     }
+
+
+    private void ParserPrograma()
+    {
+        MatchLexema("PROGRAM");
+        MatchTipo(Token.ID);
+        MatchTipo(Token.SEMICOLON);
+    }
+
     private void Programa()
     {
         while (actual != null)
@@ -68,30 +84,18 @@ public class AnalizadorSintactico
 
         if (actual.Tipo == Token.ID)
         {
-            Coincidir(Token.ID);
-            Coincidir(Token.ASSIGN);
+            MatchTipo(Token.ID);
+            MatchTipo(Token.ASSIGN);
             Expresion();
-            Coincidir(Token.SEMICOLON);
-        }
-        else if (actual.Tipo == Token.PRINT)
-        {
-            Coincidir(Token.PRINT);
-            Expresion();
-            Coincidir(Token.SEMICOLON);
-        }
-        else if (actual.Tipo == Token.IF)
-        {
-            Coincidir(Token.IF);
-            Expresion();
-            Coincidir(Token.THEN);
-            Sentencia();
+            MatchTipo(Token.SEMICOLON);
         }
         else
         {
             Error("Sentencia no válida");
-            Avanzar(); 
+            Avanzar();
         }
     }
+
     private void Expresion()
     {
         Termino();
@@ -122,21 +126,15 @@ public class AnalizadorSintactico
 
         if (actual.Tipo == Token.ID)
         {
-            Coincidir(Token.ID);
+            MatchTipo(Token.ID);
         }
         else if (actual.Tipo == Token.NUM_INT)
         {
-            Coincidir(Token.NUM_INT);
+            MatchTipo(Token.NUM_INT);
         }
         else if (actual.Tipo == Token.NUM_REAL)
         {
-            Coincidir(Token.NUM_REAL);
-        }
-        else if (actual.Tipo == Token.LPAREN)
-        {
-            Coincidir(Token.LPAREN);
-            Expresion();
-            Coincidir(Token.RPAREN);
+            MatchTipo(Token.NUM_REAL);
         }
         else
         {
