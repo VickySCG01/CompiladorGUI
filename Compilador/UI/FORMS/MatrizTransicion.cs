@@ -2,31 +2,9 @@ using System;
 
 namespace Compilador.UI.FORMS
 {
-    /// <summary>
-    /// Matriz de transicion del AFD del analizador lexico.
-    ///
-    /// Columnas (20):
-    ///  0=Letra/_, 1=Digito, 2=Punto, 3=Espacio, 4=;, 5==, 6=/, 7=+, 8=-,
-    ///  9=*, 10=>, 11=<, 12=:, 13=(, 14=), 15={, 16=}, 17=,, 18=', 19=OTRO
-    ///
-    /// Convenciones de valores:
-    ///   0        = estado inicial (reset + ignorar caracter)
-    ///   1..19    = estado intermedio (acumular lexema)
-    ///   100      = aceptar ID / palabra reservada (retroceso)
-    ///   200      = aceptar NUM_INT               (retroceso)
-    ///   201      = aceptar NUM_REAL              (retroceso)
-    ///   300..399 = aceptar simbolo simple        (sin retroceso)
-    ///   400      = inicio posible operador compuesto == (se maneja en el analizador)
-    ///   401      = inicio posible >= 
-    ///   402      = inicio posible <=
-    ///   403      = inicio posible // (comentario)
-    ///   500+     = error lexico
-    /// </summary>
     public class MatrizTransicion
     {
         private const int NUM_COLS = 20;
-
-        //                    L    D    .  ESP   ;    =    /    +    -    *    >    <    :    (    )    {    }    ,    '  OTRO
         private readonly int[,] _matriz =
         {
            /*0 Inicial */ {   1,   2, 501,   0, 300, 400, 403, 303, 304, 305, 401, 402, 308, 309, 310, 311, 312, 313, 314, 500 },

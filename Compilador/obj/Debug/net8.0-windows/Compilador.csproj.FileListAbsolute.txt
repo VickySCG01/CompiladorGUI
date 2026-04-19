@@ -16,3 +16,4 @@ C:\Users\darkl\Downloads\CompiladorA11\CompiladorA11\Compilador\obj\Debug\net8.0
 C:\Users\darkl\Downloads\CompiladorA11\CompiladorA11\Compilador\obj\Debug\net8.0-windows\Compilador.pdb
 C:\Users\darkl\Downloads\CompiladorA11\CompiladorA11\Compilador\obj\Debug\net8.0-windows\Compilador.genruntimeconfig.cache
 C:\Users\darkl\Downloads\CompiladorA11\CompiladorA11\Compilador\obj\Debug\net8.0-windows\ref\Compilador.dll
+C:\Users\darkl\Downloads\CompiladorA11\CompiladorA11\Compilador\obj\Debug\net8.0-windows\Compilador.sourcelink.json

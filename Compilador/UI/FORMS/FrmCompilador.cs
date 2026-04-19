@@ -208,16 +208,29 @@ namespace Compilador.UI.Forms
                 // 2. Obtener el código fuente del editor
                 var fuente = CodigoFuente.DesdeTexto(txtEditor.Text);
 
-                // 3. Ejecutar el analizador léxico
                 var analizador = new AnalizadorLexico();
                 var resultado = analizador.Analizar(fuente);
 
-                // 4. Mostrar avisos en txtEstatus
+                txtEstatus.AppendText("Fase 2 [Sintáctico] INICIADO" + Environment.NewLine);
+
+                var analizadorSintactico = new AnalizadorSintactico();
+                analizadorSintactico.Parse(resultado.Tokens);
+
+                if (analizadorSintactico.Errores.Count == 0)
+                {
+                    txtEstatus.AppendText("Análisis Sintáctico finalizado con éxito" + Environment.NewLine);
+                }
+                else
+                {
+                    foreach (var error in analizadorSintactico.Errores)
+                    {
+                        txtEstatus.AppendText(error + Environment.NewLine);
+                    }
+                }
+
                 foreach (var aviso in resultado.Avisos)
                     txtEstatus.AppendText(aviso + Environment.NewLine);
 
-                // 5. Agrupar tokens por número de línea y mostrarlos
-                //    Formato: [numLinea] [tok1] [tok2] ...
                 var porLinea = new SortedDictionary<int, System.Collections.Generic.List<int>>();
                 foreach (var token in resultado.Tokens)
                 {
